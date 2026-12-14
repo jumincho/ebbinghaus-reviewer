@@ -237,3 +237,7 @@ python -m http.server -d _site         # 打开 http://localhost:8000
 ## 许可证
 
 [MIT](LICENSE) © 2021 jumincho
+
+## 致谢
+
+本项目 2026 年 12 月的重制（包括演示页面和这些 README）由 Claude 在 Claude Duet 中完成，使用了 [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer)。

@@ -271,3 +271,8 @@ python -m http.server -d _site         # open http://localhost:8000
 ## License
 
 [MIT](LICENSE) © 2021 jumincho
+
+## Credits
+
+The December 2026 remake of this project, including the demo page and these READMEs, was done
+by Claude in Claude Duet, using the [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer).

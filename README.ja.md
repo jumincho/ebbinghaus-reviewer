@@ -237,3 +237,7 @@ python -m http.server -d _site         # http://localhost:8000 を開く
 ## ライセンス
 
 [MIT](LICENSE) © 2021 jumincho
+
+## クレジット
+
+2026 年 12 月のリメイク（デモページとこれらの README を含む）は Claude が Claude Duet で行い、[Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer) を利用しました。
