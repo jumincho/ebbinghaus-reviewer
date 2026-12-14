@@ -1,0 +1,4 @@
+{#- The pixel plumbob: its colour and face show how an item is doing (see plumbob.py and sprites.py). -#}
+{% macro plumbob(mood, scale=2, label=none, big=false) -%}
+{{ plumbob_svg(mood, scale, label=label or "Plumbob: " ~ mood.value, title=mood_descriptions[mood], css_class="big" if big else none) }}
+{%- endmacro %}

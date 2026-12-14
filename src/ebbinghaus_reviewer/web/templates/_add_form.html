@@ -1,0 +1,36 @@
+{#- Form for logging a new item. Expects `subjects`; optional `draft` and `error`. -#}
+{% from "_forms.html" import subject_options %}
+<form class="stack" method="post" action="/items">
+  <input type="hidden" name="next" value="{{ request.url.path }}">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <label>
+    <span>What did you study?</span>
+    <input name="title" required maxlength="{{ max_title_length }}" autocomplete="off"
+           placeholder="Krebs cycle: the eight intermediates"
+           value="{{ draft.title if draft else '' }}">
+  </label>
+  <label>
+    <span>Notes or answer <span class="muted">(optional, revealed during review)</span></span>
+    <textarea name="notes" rows="2">{{ draft.notes if draft else '' }}</textarea>
+  </label>
+  <div class="row">
+    <label>
+      <span>Subject <span class="muted">(optional)</span></span>
+      <input name="subject" list="subject-options" autocomplete="off"
+             value="{{ draft.subject if draft else '' }}">
+    </label>
+    {% set chosen = draft.strategy if draft else strategies[0] %}
+    <label>
+      <span>Schedule</span>
+      <select name="strategy">
+        {% for strategy in strategies %}
+        <option value="{{ strategy.value }}" {% if strategy == chosen %}selected{% endif %}>
+          {{ strategy_labels[strategy] }}
+        </option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  {{ subject_options(subjects) }}
+  <div><button class="button primary" type="submit">Add</button></div>
+</form>
